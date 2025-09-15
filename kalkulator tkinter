@@ -1,0 +1,68 @@
+import tkinter as tk
+
+root = tk.Tk()
+root.title("iPhone-like Calculator")
+root.geometry("350x500")
+root.configure(bg="black")
+
+entry = tk.Entry(root, font=("Helvetica", 24), borderwidth=0, relief="flat", justify="right", bg="black", fg="white")
+entry.grid(row=0, column=0, columnspan=4, pady=20, padx=10, sticky="nsew")
+
+# styling tombol
+def create_button(text, row, col, bg, fg="white", colspan=1, command=None):
+    btn = tk.Button(
+        root, text=text, font=("Helvetica", 18), fg=fg, bg=bg,
+        activebackground=bg, activeforeground=fg,
+        relief="flat", borderwidth=0,
+        command=command if command else lambda: click(text)
+    )
+    btn.grid(row=row, column=col, columnspan=colspan, sticky="nsew", padx=2, pady=2, ipadx=10, ipady=20)
+
+def click(char):
+    entry.insert(tk.END, char)
+
+def clear():
+    entry.delete(0, tk.END)
+
+def calculate():
+    try:
+        result = eval(entry.get())
+        entry.delete(0, tk.END)
+        entry.insert(tk.END, str(result))
+    except:
+        entry.delete(0, tk.END)
+        entry.insert(tk.END, "Error")
+
+# Tombol baris atas
+create_button("C", 1, 0, "#A5A5A5", "black", command=clear)
+create_button("+/-", 1, 1, "#A5A5A5", "black")
+create_button("%", 1, 2, "#A5A5A5", "black")
+create_button("/", 1, 3, "#FF9500")
+
+# Angka
+nums = [
+    ("7",2,0),("8",2,1),("9",2,2),
+    ("4",3,0),("5",3,1),("6",3,2),
+    ("1",4,0),("2",4,1),("3",4,2),
+    ("0",5,0)
+]
+for (txt,r,c) in nums:
+    if txt == "0":
+        create_button(txt, r, c, "#333333", colspan=2)
+    else:
+        create_button(txt, r, c, "#333333")
+
+# Operator
+create_button("*", 2, 3, "#FF9500")
+create_button("-", 3, 3, "#FF9500")
+create_button("+", 4, 3, "#FF9500")
+create_button("=", 5, 3, "#FF9500", command=calculate)
+create_button(".", 5, 2, "#333333")
+
+# Grid resizing biar tombol rata
+for i in range(6):
+    root.grid_rowconfigure(i, weight=1)
+for j in range(4):
+    root.grid_columnconfigure(j, weight=1)
+
+root.mainloop()
